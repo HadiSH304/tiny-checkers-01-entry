@@ -6,9 +6,9 @@
 
 Deterministic English-draughts engine in 4,096 bytes of Python, for make.fun tiny-checkers-01-run-20261201.
 
-`main.py` is the whole engine: bitboard move generation, alpha-beta with a transposition table, capture extension and iterative deepening under a fixed node budget (never the clock). No model calls; every move derives from the position and `MAKEFUN_TRIAL_SEED` only.
+`main.py` is the whole engine: bitboard move generation, alpha-beta with a transposition table, capture extension and iterative deepening under a fixed, position-dependent node budget (never the clock). No model calls; every move derives from the position only — the search is fully deterministic.
 
-Evaluation (man 100 / king 130) uses the house's published piece-square tables from the competition kit; the search, move generator and driver are original.
+Evaluation is a learned linear piece-square table (128 int8 weights, trained on self-play game outcomes and embedded compressed in `main.py`); the search, move generator and driver are original.
 
 ## Run it
 
